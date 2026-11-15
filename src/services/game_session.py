@@ -99,10 +99,18 @@ class GameSession:
             )
         if character is None:
             raise NotFoundError("Персонаж")
-        return WorldEntry(user.id, PlayerInfo(id=character.id, name=character.name), (character.x, character.y), character.health, max_health(character))  # noqa: E501
+        return WorldEntry(
+            user.id,
+            PlayerInfo(id=character.id, name=character.name),
+            (character.x, character.y),
+            character.health,
+            max_health(character),
+        )  # noqa: E501
 
     async def _play(self, websocket: WebSocket, entry: WorldEntry) -> None:
-        connection, replaced = await self.connections.connect(entry.user_id, entry.player, entry.position, entry.health, entry.max_health, websocket)  # noqa: E501
+        connection, replaced = await self.connections.connect(
+            entry.user_id, entry.player, entry.position, entry.health, entry.max_health, websocket
+        )  # noqa: E501
         inbound = TokenBucket(self.inbound_limit.messages_per_second, self.inbound_limit.burst)
         try:
             connection.push({"type": "welcome", "you": connection.info(), "online": self.connections.online()})

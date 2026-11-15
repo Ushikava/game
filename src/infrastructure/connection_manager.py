@@ -41,7 +41,12 @@ class Connection:
 
     def info(self) -> dict[str, Any]:
         x, y = self.position
-        return {**self.player.model_dump(), "position": {"x": x, "y": y}, "health": self.health, "max_health": self.max_health}  # noqa: E501
+        return {
+            **self.player.model_dump(),
+            "position": {"x": x, "y": y},
+            "health": self.health,
+            "max_health": self.max_health,
+        }  # noqa: E501
 
     def push(self, message: dict[str, Any]) -> None:
         if self.closed or self._failed:
@@ -88,7 +93,13 @@ class ConnectionManager:
         self._tasks: set[asyncio.Task[None]] = set()
 
     async def connect(
-        self, user_id: int, player: PlayerInfo, position: tuple[float, float], health: int, max_health: int,  websocket: WebSocket  # noqa: E501
+        self,
+        user_id: int,
+        player: PlayerInfo,
+        position: tuple[float, float],
+        health: int,
+        max_health: int,
+        websocket: WebSocket,  # noqa: E501
     ) -> tuple[Connection, bool]:
         connection = Connection(user_id, player, position, health, max_health, websocket, self._on_failure)
         previous = self._connections.get(user_id)
