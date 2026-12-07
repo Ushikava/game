@@ -21,6 +21,7 @@ class Connection:
         position: tuple[float, float],
         health: int,
         max_health: int,
+        server_time: float,
         websocket: WebSocket,
         on_failure: Callable[["Connection"], None],
     ) -> None:
@@ -30,6 +31,7 @@ class Connection:
         self.position: tuple[float, float] = position
         self.health: int = health
         self.max_health: int = max_health
+        self.server_time: float = server_time
         self.moved_at: float = time.monotonic()
         self.move_budget: float = 0.0
         self.handed_over: bool = False
@@ -46,7 +48,8 @@ class Connection:
             "position": {"x": x, "y": y},
             "health": self.health,
             "max_health": self.max_health,
-        }  # noqa: E501
+            "server_time": self.server_time
+        }
 
     def push(self, message: dict[str, Any]) -> None:
         if self.closed or self._failed:
@@ -99,9 +102,10 @@ class ConnectionManager:
         position: tuple[float, float],
         health: int,
         max_health: int,
-        websocket: WebSocket,  # noqa: E501
+        server_time: float,
+        websocket: WebSocket,
     ) -> tuple[Connection, bool]:
-        connection = Connection(user_id, player, position, health, max_health, websocket, self._on_failure)
+        connection = Connection(user_id, player, position, health, max_health, server_time, websocket, self._on_failure)
         previous = self._connections.get(user_id)
         same_character = previous is not None and previous.player.id == player.id
         if previous is not None and same_character:

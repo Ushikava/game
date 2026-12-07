@@ -1,4 +1,5 @@
 import asyncio
+import time
 from dataclasses import dataclass
 
 from fastapi import WebSocket, WebSocketDisconnect
@@ -105,12 +106,12 @@ class GameSession:
             (character.x, character.y),
             character.health,
             max_health(character),
-        )  # noqa: E501
+        )
 
     async def _play(self, websocket: WebSocket, entry: WorldEntry) -> None:
         connection, replaced = await self.connections.connect(
-            entry.user_id, entry.player, entry.position, entry.health, entry.max_health, websocket
-        )  # noqa: E501
+            entry.user_id, entry.player, entry.position, entry.health, entry.max_health, time.localtime(), websocket
+        )
         inbound = TokenBucket(self.inbound_limit.messages_per_second, self.inbound_limit.burst)
         try:
             connection.push({"type": "welcome", "you": connection.info(), "online": self.connections.online()})
