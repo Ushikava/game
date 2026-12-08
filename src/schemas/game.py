@@ -35,3 +35,9 @@ class MoveMessage(BaseModel):
     type: Literal["move"]
     x: Annotated[float, Field(allow_inf_nan=False)]
     y: Annotated[float, Field(allow_inf_nan=False)]
+
+
+class FlashlightTurnOnOff(BaseModel):
+    type: Literal["flashlight"]
+    turn: bool
+    

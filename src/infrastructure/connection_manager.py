@@ -34,6 +34,7 @@ class Connection:
         self.server_time: float = server_time
         self.moved_at: float = time.monotonic()
         self.move_budget: float = 0.0
+        self.flashlight: bool = True
         self.handed_over: bool = False
         self.closed: bool = False
         self._failed: bool = False
@@ -48,7 +49,8 @@ class Connection:
             "position": {"x": x, "y": y},
             "health": self.health,
             "max_health": self.max_health,
-            "server_time": self.server_time
+            "server_time": self.server_time,
+            "flashlight": self.flashlight,
         }
 
     def push(self, message: dict[str, Any]) -> None:

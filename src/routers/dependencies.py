@@ -74,7 +74,7 @@ def get_game_session(connections: ConnectionManagerDep, gate: ConnectionGateDep,
         gate=gate,
         limits=limits,
         inbound_limit=InboundLimit(settings.ws_messages_per_second, settings.ws_message_burst),
-        messages=GameMessageHandler(MovementService(connections)),
+        messages=GameMessageHandler(MovementService(connections), connections=connections),
     )
 
 
