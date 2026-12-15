@@ -11,8 +11,11 @@ wheels/
 
 # Vulnerable data files
 .env
+.vscode/
+src/docs/*
 
 # Agents files
 CLAUDE.md
+AGENTS.md
 protocol.md
 CHEATSHEET.md

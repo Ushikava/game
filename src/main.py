@@ -6,15 +6,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from core.exceptions import AppError, app_error_handler
-from core.middleware import BodySizeLimitMiddleware
-from core.rate_limit import AuthLimits
-from core.settings import settings
-from db.session import engine
-from infrastructure.connection_gate import ConnectionGate
-from infrastructure.connection_manager import ConnectionManager
-from routers import auth, characters, game, users
-from services.autosave import autosave_loop, save_online_positions
+from logic.services.autosave import autosave_loop, save_online_positions
+from network.infrastructure.connection_gate import ConnectionGate
+from network.infrastructure.connection_manager import ConnectionManager
+from network.routers import auth, characters, game, users
+from storage.db.session import engine
+from system.core.exceptions import AppError, app_error_handler
+from system.core.middleware import BodySizeLimitMiddleware
+from system.core.rate_limit import AuthLimits
+from system.core.settings import settings
 
 MAX_REQUEST_BODY_BYTES = 64 * 1024
 
